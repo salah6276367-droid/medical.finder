@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Medical Finder — المنصة الطبية الذكية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: linear-gradient(180deg,#f6fbff,#ffffff); font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Naskh Arabic", sans-serif; }
+    /* subtle card */
+    .card { background: rgba(255,255,255,0.9); box-shadow: 0 6px 20px rgba(16,24,40,0.06); border-radius: 14px; }
+  </style>
+</head>
+<body class="min-h-screen text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-white/80 backdrop-blur-md border-b sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-lg">MF</div>
+        <div>
+          <h1 class="text-xl font-semibold">Medical Finder</h1>
+          <p class="text-xs text-gray-500">معلومات طبية مبسطة وسريعة</p>
+        </div>
+      </div>
+
+      <nav class="text-sm flex items-center gap-4">
+        <a href="#home" class="hover:underline">الرئيسية</a>
+        <a href="#about" class="hover:underline">عن الموقع</a>
+        <a href="#how" class="hover:underline">كيف يعمل</a>
+        <a href="#search" class="text-white bg-blue-600 px-3 py-2 rounded-md shadow hover:bg-blue-700">ابحث الآن</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-6">
+
+    <!-- Home -->
+    <section id="home" class="text-center py-12">
+      <h2 class="text-4xl font-bold text-blue-700 mb-3">مرحبًا بك في Medical Finder</h2>
+      <p class="text-gray-600 text-lg mb-6">منصة عربية لتبسيط المعلومات الطبية، تساعدك تفهم أعراضك وإزاي تتصرف بسرعة — مش بديل عن الدكتور.</p>
+      <a href="#search" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg shadow hover:bg-blue-700">ابدأ البحث الآن</a>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="card max-w-4xl mx-auto p-6 my-8">
+      <h3 class="text-2xl font-semibold text-blue-700 mb-3 text-center">عن Medical Finder</h3>
+      <p class="text-gray-700 leading-relaxed mb-4 text-center">
+        منصة تهدف لنشر معلومات صحية مبسطة وموثوقة باللغة العربية. نساعدك تفهم القصة بسرعة وتجهّز أسئلة دقيقة قبل زيارة الطبيب.
+      </p>
+
+      <div class="grid md:grid-cols-3 gap-4 mt-4">
+        <div class="p-4 bg-blue-50 rounded-lg">
+          <h4 class="font-semibold text-blue-600">رؤيتنا</h4>
+          <p class="text-sm text-gray-700 mt-2">منصة عربية موثوقة للمعلومة الصحية البسيطة.</p>
+        </div>
+        <div class="p-4 bg-blue-50 rounded-lg">
+          <h4 class="font-semibold text-blue-600">رسالتنا</h4>
+          <p class="text-sm text-gray-700 mt-2">تبسيط الطب بلغة يفهمها الجميع.</p>
+        </div>
+        <div class="p-4 bg-blue-50 rounded-lg">
+          <h4 class="font-semibold text-blue-600">قيمنا</h4>
+          <ul class="text-sm text-gray-700 mt-2 list-disc mr-4">
+            <li>المصداقية</li>
+            <li>الوضوح</li>
+            <li>تشجيع الاستشارة الطبية</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- How -->
+    <section id="how" class="max-w-4xl mx-auto my-8 p-6">
+      <h3 class="text-2xl font-semibold text-blue-700 mb-3 text-center">كيف يعمل الموقع</h3>
+      <ol class="list-decimal mr-6 text-gray-700 leading-relaxed space-y-2">
+        <li>اكتب اسم المرض أو أي عرض في مربع البحث.</li>
+        <li>يعرض لك الموقع تعريفًا مبسطًا، الأسباب، الأعراض، والعلاجات الشائعة.</li>
+        <li>استخدم المعلومات لتحضير أسئلتك للطبيب — ولا تؤخذ كتشخيص نهائي.</li>
+      </ol>
+    </section>
+
+    <!-- Search -->
+    <section id="search" class="card max-w-4xl mx-auto my-8 p-6">
+      <h3 class="text-2xl font-semibold text-blue-700 mb-4 text-center">ابحث عن المرض</h3>
+
+      <!-- Search bar with suggestions -->
+      <div class="flex gap-3 mb-4">
+        <input id="q" list="diseases-list" type="text" placeholder="اكتب اسم المرض... (مثال: فقر الدم)" class="flex-1 p-3 border rounded-lg focus:ring-2 focus:ring-blue-200 focus:outline-none" />
+        <datalist id="diseases-list"></datalist>
+        <button id="btn" class="bg-blue-600 text-white px-5 py-3 rounded-lg hover:bg-blue-700">ابحث</button>
+      </div>
+      <p class="text-xs text-gray-500 mb-6 text-center">ملاحظة: المعلومات تعليمية فقط ولا تغني عن استشارة الطبيب.</p>
+
+      <!-- Result -->
+      <article id="result" class="hidden bg-white border rounded-lg p-5 shadow-sm">
+        <header class="flex items-start justify-between gap-4">
+          <div>
+            <h4 id="dname" class="text-xl font-bold text-blue-700"></h4>
+            <p id="def" class="text-gray-700 mt-1"></p>
+          </div>
+          <div class="text-sm text-gray-500">المصدر: معلومات عامة</div>
+        </header>
+
+        <div class="mt-4 grid md:grid-cols-2 gap-4">
+          <div>
+            <h5 class="font-semibold text-blue-600">الأسباب</h5>
+            <ul id="causes" class="list-disc mr-5 mt-2 text-gray-700"></ul>
+          </div>
+          <div>
+            <h5 class="font-semibold text-blue-600">الأعراض</h5>
+            <ul id="symptoms" class="list-disc mr-5 mt-2 text-gray-700"></ul>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <h5 class="font-semibold text-blue-600">العلاج والنصائح</h5>
+          <ul id="treatments" class="list-disc mr-5 mt-2 text-gray-700"></ul>
+          <p id="tips" class="text-gray-700 mt-3"></p>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white/90 border-t">
+    <div class="max-w-6xl mx-auto p-6 text-center text-sm text-gray-600">
+      © <span id="year"></span> Medical Finder — للمعلومات فقط. استشر طبيبك دائمًا.
+    </div>
+  </footer>
+
+  <!-- Script: dataset + logic -->
+  <script>
+    // قاعدة بيانات محلية — أضفت الأمراض المطلوبة ومزيد
+    const data = {
+      "الأنفلونزا": {
+        name: "الأنفلونزا",
+        def: "عدوى فيروسية شائعة تصيب الجهاز التنفسي (الأنف، الحلق، والرئتين) وتسبب حمى وسعال وإرهاق.",
+        causes: ["فيروسات الإنفلونزا (A, B)", "الانتقال عبر رذاذ السعال والعطس"],
+        symptoms: ["حمى وقشعريرة", "سعال وآلام حلق", "ألم عضلي وإرهاق"],
+        treatments: ["راحة وشرب سوائل", "مسكنات للأعراض", "أدوية مضادة للفيروسات للحالات الشديدة"],
+        tips: "ابتعد عن الاختلاط، اغسل يديك بانتظام، وراجع الطبيب لو ظهرت صعوبات تنفس."
+      },
+      "السكري": {
+        name: "السكري",
+        def: "حالة مزمنة تؤثر على قدرة الجسم على تنظيم مستوى السكر في الدم.",
+        causes: ["عوامل وراثية", "السمنة وقلة النشاط البدني"],
+        symptoms: ["عطش مستمر", "كثرة التبول", "تعب وفقدان وزن غير مفسر"],
+        treatments: ["مراقبة مستوى السكر", "أدوية أو إنسولين حسب الحالة", "تعديل النظام الغذائي والتمارين"],
+        tips: "تابع قياسات السكر واتبِع تعليمات الطبيب بانتظام."
+      },
+      "الربو": {
+        name: "الربو",
+        def: "حالة مزمنة تتسبب في التهاب وتضيّق المجاري الهوائية مما يسبب صفيرًا وصعوبة في التنفس.",
+        causes: ["تحسس (غبار/عِث/حيوانات)", "تلوث الهواء", "مهيجات مثل الدخان"],
+        symptoms: ["صفير عند التنفس", "سعال ليلي", "ضيق في الصدر"],
+        treatments: ["بخاخات موسعة للشعب الهوائية", "أدوية تحكم الالتهاب", "تجنب المثيرات"],
+        tips: "احمل بخاخ الطوارئ وابتعد عن المدخنين والمثيرات."
+      },
+      "نقص الحديد": {
+        name: "نقص الحديد",
+        def: "انخفاض مستوى الحديد في الجسم الذي يمكن أن يؤدي إلى فقر الدم ويسبب تعبًا وشحوبًا.",
+        causes: ["نقص في الغذاء الغني بالحديد", "نزيف مزمن", "سوء الامتصاص"],
+        symptoms: ["تعب شديد", "شحوب الوجه", "دوخة وضيق تنفس عند المجهود"],
+        treatments: ["مكملات حديد تحت اشراف طبي", "أغذية غنية بالحديد (كبد، لحوم، سبانخ)", "معالجة سبب النزيف إن وجد"],
+        tips: "تناول فيتامين C مع مصادر الحديد لتحسين الامتصاص وتابع تحاليلك."
+      },
+      "فقر الدم": {
+        name: "فقر الدم (أنيميا)",
+        def: "حالة ينتج عنها عدد قليل من كرات الدم الحمراء أو نقص الهيموجلوبين مما يقلل قدرة الدم على حمل الأكسجين.",
+        causes: ["نقص الحديد أو فيتامين ب12", "نزيف", "أمراض مزمنة"],
+        symptoms: ["تعب مستمر", "شحوب", "دوخة وتسارع ضربات القلب"],
+        treatments: ["علاج السبب (مكملات، نقل دم أو علاج اضطراب مزمن)"],
+        tips: "لا تتجاهل التعب الشديد وعمل فحوصات الدم عند الطبيب."
+      },
+      "الاكتئاب": {
+        name: "الاكتئاب",
+        def: "اضطراب نفسي يسبب شعورًا طويل الأمد بالحزن وفقدان الاهتمام والقدرة على أداء الحياة بشكل طبيعي.",
+        causes: ["عوامل وراثية", "ضغوط نفسية", "تغيرات كيميائية في المخ"],
+        symptoms: ["حزن مستمر", "فقدان الاهتمام", "تغير في النوم والشهية"],
+        treatments: ["علاج نفسي (جلسات)", "أدوية مضادة للاكتئاب في بعض الحالات"],
+        tips: "اطلب مساعدة محترفة، وتحدث مع من تثق به وابتعد عن العزلة."
+      },
+      "القولون العصبي": {
+        name: "القولون العصبي (IBS)",
+        def: "اضطراب وظيفي في الأمعاء يسبب ألمًا متكررًا في البطن مع تغير في حركة الأمعاء.",
+        causes: ["حساسية لبعض الأطعمة", "التوتر النفسي", "حساسية ميكروبيّة محتملة"],
+        symptoms: ["ألم بطني متكرر", "إمساك أو إسهال أو تناوب بينهما", "انتفاخ وغازات"],
+        treatments: ["تغيير النظام الغذائي (تقليل المحفزات)", "أدوية للتحكم بالأعراض", "تقنيات لإدارة التوتر"],
+        tips: "دوّن الأطعمة التي تثير الأعراض وجرّب نظامًا غذائيًا موجهًا مع الطبيب."
+      },
+      "ضغط الدم": {
+        name: "ارتفاع ضغط الدم",
+        def: "زيادة مزمنة في قوة ضغط الدم على جدران الشرايين قد تؤدي لأمراض قلبية وسكتات.",
+        causes: ["وراثة", "السمنة", "تناول ملح زائد", "قلة النشاط"],
+        symptoms: ["غالبًا بدون أعراض واضحة", "صداع أو دوخة في بعض الحالات"],
+        treatments: ["تغييرات نمط الحياة", "أدوية خافضة للضغط حسب وصف الطبيب"],
+        tips: "قِس ضغطك دورياً وقلل الملح واتبع نظامًا صحيًا."
+      }
+    };
+
+    // Fill datalist suggestions
+    const datalist = document.getElementById('diseases-list');
+    Object.keys(data).forEach(k => {
+      const opt = document.createElement('option');
+      opt.value = k;
+      datalist.appendChild(opt);
+    });
+
+    // Elements
+    const q = document.getElementById('q');
+    const btn = document.getElementById('btn');
+    const result = document.getElementById('result');
+
+    // match function: exact or case-insensitive contains or normalized comparison
+    function normalize(s) {
+      return s.replace(/[\u064B-\u0652]/g,'').replace(/ـ/g,'').trim().toLowerCase();
+    }
+
+    function findDisease(query) {
+      const nq = normalize(query);
+      // exact match
+      for (const k of Object.keys(data)) {
+        if (normalize(k) === nq) return data[k];
+      }
+      // contains match
+      for (const k of Object.keys(data)) {
+        if (normalize(k).includes(nq) || nq.includes(normalize(k))) return data[k];
+      }
+      // word match (split)
+      for (const k of Object.keys(data)) {
+        const words = normalize(k).split(/\s+/);
+        if (words.some(w => nq.includes(w) && w.length>2)) return data[k];
+      }
+      return null;
+    }
+
+    function showDisease(d) {
+      document.getElementById('dname').textContent = d.name;
+      document.getElementById('def').textContent = d.def;
+      document.getElementById('causes').innerHTML = d.causes.map(x => `<li>${x}</li>`).join('');
+      document.getElementById('symptoms').innerHTML = d.symptoms.map(x => `<li>${x}</li>`).join('');
+      document.getElementById('treatments').innerHTML = d.treatments.map(x => `<li>${x}</li>`).join('');
+      document.getElementById('tips').textContent = d.tips;
+      result.classList.remove('hidden');
+      result.scrollIntoView({behavior: 'smooth'});
+    }
+
+    btn.addEventListener('click', () => {
+      const val = q.value.trim();
+      if (!val) { alert('من فضلك اكتب اسم المرض أو اختر من الاقتراحات'); return; }
+      const found = findDisease(val);
+      if (found) showDisease(found);
+      else alert('عذرًا، لم نعثر على معلومات لهذا المرض في النسخة التجريبية. يمكنك تجربة اسم آخر.');
+    });
+
+    q.addEventListener('keydown', e => { if (e.key === 'Enter') btn.click(); });
+
+    // small UX: show first disease on load as example (optional)
+    // showDisease(data["الأنفلونزا"]);
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
